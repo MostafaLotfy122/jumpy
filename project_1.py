@@ -97,7 +97,7 @@ def draw_bg(bg_scroll):
 
 # Player class
 class Player():
-    def _init_(self, x, y):
+    def __init__(self, x, y):
         self.image = pygame.transform.scale(jumpy_image, (65, 65))
         self.width = 35
         self.height = 50
@@ -159,8 +159,8 @@ class Player():
         screen.blit(pygame.transform.flip(self.image, self.flip, False), (self.rect.x - 12, self.rect.y - 5))
 
 class Platform(pygame.sprite.Sprite):
-    def _init_(self, x, y, width, moving):
-        pygame.sprite.Sprite._init_(self)
+    def __init__(self, x, y, width, moving):
+        pygame.sprite.Sprite.__init__(self)
         self.image = pygame.transform.scale(platform_image, (width, 40))
         self.moving = moving
         self.move_counter = random.randint(0, 50)
